@@ -65,4 +65,30 @@ public class JsonSorterWithSpecialChars {
         String sortedJson = sortJson(json);
         System.out.println(sortedJson);
     }
-}
+
+
+------
+
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+// ... (Assuming you have the jsonNode and nodeList as in your code) ...
+
+List<String> sortKeys = Arrays.asList("id", "id_Ext", "costsDescription_Ext");
+
+nodeList.sort((a, b) -> {
+    if (a.isObject() && b.isObject()) {
+        for (String key : sortKeys) {
+            JsonNode aField = a.get(key);
+            JsonNode bField = b.get(key);
+
+            if (aField != null && bField != null) {
+                return aField.asText().compareTo(bField.asText());
+            }
+        }
+    }
+    return a.toString().compareTo(b.toString()); // Default comparison
+});
+
